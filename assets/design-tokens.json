@@ -1,0 +1,64 @@
+{
+  "meta": {
+    "brand": "Bloom & Brew",
+    "version": "2.0.0",
+    "architecture": "three-layer (primitive -> semantic -> component)"
+  },
+  "primitive": {
+    "color": {
+      "espresso-900": "#2A1B14",
+      "espresso-800": "#4A3228",
+      "espresso-600": "#6E5346",
+      "cream-50": "#FDF8F3",
+      "cream-100": "#FAF1E6",
+      "cream-200": "#EFE4D8",
+      "cream-300": "#E6D7C8",
+      "blush-600": "#9E4255",
+      "blush-500": "#C95F73",
+      "blush-200": "#F4D4D4",
+      "blush-100": "#FCE9ED",
+      "sage-600": "#3B5E40",
+      "sage-500": "#7A9E7E",
+      "sage-100": "#EBF3EC",
+      "gold-500": "#C87D55",
+      "gold-400": "#D8A262",
+      "white": "#FFFFFF"
+    },
+    "font": {
+      "serif": "'Playfair Display', Georgia, Cambria, serif",
+      "sans": "'Plus Jakarta Sans', Inter, system-ui, sans-serif"
+    },
+    "radius": {
+      "sm": "0.5rem",
+      "md": "0.875rem",
+      "lg": "1.25rem",
+      "xl": "1.5rem",
+      "pill": "9999px"
+    }
+  },
+  "semantic": {
+    "color-primary": "{primitive.color.espresso-800}",
+    "color-primary-dark": "{primitive.color.espresso-900}",
+    "color-accent": "{primitive.color.blush-500}",
+    "color-accent-soft": "{primitive.color.blush-100}",
+    "color-botanical": "{primitive.color.sage-500}",
+    "color-warm-craft": "{primitive.color.gold-500}",
+    "color-bg": "{primitive.color.cream-50}",
+    "color-surface": "{primitive.color.white}",
+    "color-surface-muted": "{primitive.color.cream-100}",
+    "color-border": "{primitive.color.cream-300}",
+    "color-text": "{primitive.color.espresso-800}",
+    "color-text-muted": "{primitive.color.espresso-600}",
+    "typography-font-heading": "{primitive.font.serif}",
+    "typography-font-body": "{primitive.font.sans}"
+  },
+  "component": {
+    "slide-bg": "var(--color-bg)",
+    "slide-card-bg": "var(--color-surface)",
+    "button-primary-bg": "var(--color-primary)",
+    "button-primary-fg": "var(--color-bg)",
+    "button-floral-bg": "var(--color-accent)",
+    "card-border": "var(--color-border)",
+    "card-radius": "var(--radius-xl)"
+  }
+}

@@ -1,0 +1,96 @@
+[
+  {
+    "id": "menu_bloom_latte",
+    "category": "coffee",
+    "nameVi": "Bloom Rose Latte",
+    "descriptionVi": "Espresso rang vừa hòa quyện sữa tươi thanh trùng và syrup hoa hồng hữu cơ tự nấu, rắc cánh hồng khô.",
+    "priceVnd": 58000,
+    "isSignature": true,
+    "accentColor": "#E8A0AE",
+    "imageUrl": "/images/menu/rose-latte.jpg",
+    "tags": ["Best Seller", "Ít ngọt"]
+  },
+  {
+    "id": "menu_salted_coffee",
+    "category": "coffee",
+    "nameVi": "Cà Phê Kem Muối Đà Lạt",
+    "descriptionVi": "Phin đậm vị Robusta – Arabica phủ lớp kem muối đánh bông mịn mặn ngọt cân bằng.",
+    "priceVnd": 49000,
+    "isSignature": true,
+    "accentColor": "#C6956B",
+    "imageUrl": "/images/menu/salted-coffee.jpg",
+    "tags": ["Đậm vị"]
+  },
+  {
+    "id": "menu_coldbrew_orange",
+    "category": "coffee",
+    "nameVi": "Cold Brew Cam Quế Mật Ong",
+    "descriptionVi": "Cà phê ủ lạnh 18 giờ kết hợp cam vàng tươi, mật ong rừng và thoảng hương quế ấm.",
+    "priceVnd": 55000,
+    "accentColor": "#E39B4F",
+    "imageUrl": "/images/menu/coldbrew-orange.jpg",
+    "tags": ["Thanh mát"]
+  },
+  {
+    "id": "menu_oat_cappuccino",
+    "category": "coffee",
+    "nameVi": "Cappuccino Sữa Yến Mạch",
+    "descriptionVi": "Shot espresso thơm béo cùng sữa yến mạch tạo bọt mịn, không lactose.",
+    "priceVnd": 56000,
+    "accentColor": "#D4B596",
+    "imageUrl": "/images/menu/oat-cappuccino.jpg",
+    "tags": ["Thuần chay"]
+  },
+  {
+    "id": "menu_chamomile_peach",
+    "category": "tea",
+    "nameVi": "Trà Hoa Cúc Đào Mật Ong",
+    "descriptionVi": "Trà hoa cúc trắng ủ dịu cùng đào miếng giòn và mật ong hoa cà phê.",
+    "priceVnd": 52000,
+    "isSignature": true,
+    "accentColor": "#F2C478",
+    "imageUrl": "/images/menu/chamomile-peach-tea.jpg",
+    "tags": ["Thư giãn"]
+  },
+  {
+    "id": "menu_lavender_milk_tea",
+    "category": "tea",
+    "nameVi": "Trà Sữa Oải Hương Ô Long",
+    "descriptionVi": "Trà Ô Long Bảo Lộc ướp hương oải hương nhẹ nhàng, hậu vị thanh không ngấy.",
+    "priceVnd": 54000,
+    "accentColor": "#A890CE",
+    "imageUrl": "/images/menu/lavender-oolong.jpg",
+    "tags": ["Thơm hoa"]
+  },
+  {
+    "id": "menu_matcha_latte",
+    "category": "tea",
+    "nameVi": "Matcha Uji Kem Tươi",
+    "descriptionVi": "Bột matcha Nhật nguyên chất đánh tay kết hợp sữa tươi lạnh béo dịu.",
+    "priceVnd": 59000,
+    "accentColor": "#87AE7B",
+    "imageUrl": "/images/menu/matcha-uji.jpg",
+    "tags": ["Nhật Bản"]
+  },
+  {
+    "id": "menu_croissant_almond",
+    "category": "pastry",
+    "nameVi": "Croissant Hạnh Nhân Nướng Giòn",
+    "descriptionVi": "Bánh sừng bò bơ Pháp ngàn lớp phủ kem hạnh nhân nướng thơm lừng mỗi sáng.",
+    "priceVnd": 45000,
+    "accentColor": "#D8A262",
+    "imageUrl": "/images/menu/almond-croissant.jpg",
+    "tags": ["Nướng trong ngày"]
+  },
+  {
+    "id": "menu_earlgrey_cake",
+    "category": "pastry",
+    "nameVi": "Bánh Mousse Trà Bá Tước & Vải",
+    "descriptionVi": "Cốt bánh bông lan trà Earl Grey mềm ẩm xen kẽ lớp mousse vải hoa hồng thanh ngọt.",
+    "priceVnd": 62000,
+    "isSignature": true,
+    "accentColor": "#E5B5B8",
+    "imageUrl": "/images/menu/earlgrey-lychee-cake.jpg",
+    "tags": ["Signature"]
+  }
+]

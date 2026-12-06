@@ -1,0 +1,78 @@
+[
+  {
+    "id": "cat_flower_shelf",
+    "kind": "flower_shelf",
+    "nameVi": "Kệ gỗ trưng bày hoa 3 tầng",
+    "zone": "flower",
+    "dimensionsM": { "w": 0.9, "d": 3.2, "h": 1.65 },
+    "estimatedCostVnd": 6800000
+  },
+  {
+    "id": "cat_flower_fridge",
+    "kind": "flower_fridge",
+    "nameVi": "Tủ lạnh kính bảo quản hoa tươi",
+    "zone": "flower",
+    "dimensionsM": { "w": 0.95, "d": 2.0, "h": 2.25 },
+    "estimatedCostVnd": 28500000
+  },
+  {
+    "id": "cat_workbench",
+    "kind": "workbench",
+    "nameVi": "Bàn gỗ cắm hoa & gói quà",
+    "zone": "flower",
+    "dimensionsM": { "w": 1.35, "d": 0.85, "h": 0.92 },
+    "estimatedCostVnd": 4500000
+  },
+  {
+    "id": "cat_coffee_bar",
+    "kind": "coffee_bar",
+    "nameVi": "Quầy bar Espresso & tủ bánh",
+    "zone": "cafe",
+    "dimensionsM": { "w": 1.25, "d": 3.4, "h": 1.05 },
+    "estimatedCostVnd": 42000000
+  },
+  {
+    "id": "cat_table_round",
+    "kind": "table_round",
+    "nameVi": "Bộ bàn tròn gỗ 2 ghế",
+    "zone": "cafe",
+    "dimensionsM": { "w": 1.2, "d": 1.0, "h": 0.75 },
+    "estimatedCostVnd": 2600000,
+    "seats": 2
+  },
+  {
+    "id": "cat_table_square",
+    "kind": "table_square",
+    "nameVi": "Bộ bàn nhóm 4 ghế",
+    "zone": "cafe",
+    "dimensionsM": { "w": 1.45, "d": 1.2, "h": 0.75 },
+    "estimatedCostVnd": 4200000,
+    "seats": 4
+  },
+  {
+    "id": "cat_bookshelf",
+    "kind": "bookshelf",
+    "nameVi": "Kệ sách gỗ góc đọc sách",
+    "zone": "cafe",
+    "dimensionsM": { "w": 0.45, "d": 1.6, "h": 1.95 },
+    "estimatedCostVnd": 3400000
+  },
+  {
+    "id": "cat_armchair",
+    "kind": "armchair",
+    "nameVi": "Ghế bành đọc sách & bàn trà",
+    "zone": "cafe",
+    "dimensionsM": { "w": 1.05, "d": 1.05, "h": 0.88 },
+    "estimatedCostVnd": 3800000,
+    "seats": 1
+  },
+  {
+    "id": "cat_sofa_lounge",
+    "kind": "sofa_lounge",
+    "nameVi": "Sofa băng vải 3 chỗ & bàn thấp",
+    "zone": "cafe",
+    "dimensionsM": { "w": 1.7, "d": 1.15, "h": 0.85 },
+    "estimatedCostVnd": 7900000,
+    "seats": 3
+  }
+]

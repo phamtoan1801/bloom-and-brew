@@ -1,0 +1,701 @@
+[
+  {
+    "id": "layout_a",
+    "nameVi": "Phương án A — 2 Tầng Tiêu Chuẩn (79 m² × 2)",
+    "subtitleVi": "Tầng 1: Tiệm hoa & Quầy order · Tầng 2: Không gian cafe sách & Ban công (14 chỗ)",
+    "defaultTheme": "pastel",
+    "capacitySeats": 14,
+    "dimensionsM": { "width": 7.2, "length": 11.0, "height": 3.5 },
+    "items": [
+      {
+        "instanceId": "shelf_main",
+        "catalogId": "cat_flower_shelf",
+        "labelVi": "Kệ Hoa Tươi 4 Tầng",
+        "floor": 1,
+        "position": [-2.95, 0, 2.2],
+        "rotationY": 0,
+        "zone": "flower"
+      },
+      {
+        "instanceId": "workbench_main",
+        "catalogId": "cat_workbench",
+        "labelVi": "Bàn Cắm Hoa Thủ Công",
+        "floor": 1,
+        "position": [-2.15, 0, -0.95],
+        "rotationY": 0,
+        "zone": "flower",
+        "hotspotType": "workbench"
+      },
+      {
+        "instanceId": "fridge_main",
+        "catalogId": "cat_flower_fridge",
+        "labelVi": "Tủ Lạnh Bảo Quản Hoa",
+        "floor": 1,
+        "position": [-2.92, 0, -3.65],
+        "rotationY": 0,
+        "zone": "flower",
+        "hotspotType": "fridge"
+      },
+      {
+        "instanceId": "bar_main",
+        "catalogId": "cat_coffee_bar",
+        "labelVi": "Quầy Gọi Cafe & Bánh (Order Tầng 1)",
+        "floor": 1,
+        "position": [2.72, 0, 2.25],
+        "rotationY": 0,
+        "zone": "cafe",
+        "hotspotType": "bar"
+      },
+      {
+        "instanceId": "table_f1_wait",
+        "catalogId": "cat_table_round",
+        "labelVi": "Bàn Đợi Takeaway Tầng 1 #1 (2 chỗ)",
+        "floor": 1,
+        "position": [-0.82, 0, 3.85],
+        "rotationY": 0,
+        "zone": "cafe",
+        "hotspotType": "table",
+        "photoAngle": {
+          "position": [0.45, 1.38, 2.95],
+          "lookAt": [-0.82, 0.9, 3.85]
+        }
+      },
+      {
+        "instanceId": "table_f2_window_1",
+        "catalogId": "cat_table_round",
+        "labelVi": "Bàn Cửa Sổ Lầu 2 #2 (2 chỗ)",
+        "floor": 2,
+        "position": [-2.45, 3.6, 2.65],
+        "rotationY": 0,
+        "zone": "cafe",
+        "hotspotType": "table",
+        "photoAngle": {
+          "position": [-0.85, 5.0, 3.15],
+          "lookAt": [-2.45, 4.5, 2.65]
+        }
+      },
+      {
+        "instanceId": "table_f2_front_right",
+        "catalogId": "cat_table_round",
+        "labelVi": "Bàn Ngắm Phố Lầu 2 #3 (2 chỗ)",
+        "floor": 2,
+        "position": [2.35, 3.6, 2.45],
+        "rotationY": 0,
+        "zone": "cafe",
+        "hotspotType": "table",
+        "photoAngle": {
+          "position": [0.85, 5.0, 3.0],
+          "lookAt": [2.35, 4.5, 2.45]
+        }
+      },
+      {
+        "instanceId": "table_f2_garden",
+        "catalogId": "cat_table_square",
+        "labelVi": "Bàn Nhóm Hương Quế Lầu 2 #4 (4 chỗ)",
+        "floor": 2,
+        "position": [-2.15, 3.6, -0.35],
+        "rotationY": 0,
+        "zone": "cafe",
+        "hotspotType": "table",
+        "photoAngle": {
+          "position": [-0.45, 5.05, 0.55],
+          "lookAt": [-2.15, 4.45, -0.35]
+        }
+      },
+      {
+        "instanceId": "bookshelf_f2_corner",
+        "catalogId": "cat_bookshelf",
+        "labelVi": "Kệ Sách Góc Tĩnh Lặng Lầu 2",
+        "floor": 2,
+        "position": [-3.22, 3.6, -3.55],
+        "rotationY": 0,
+        "zone": "cafe"
+      },
+      {
+        "instanceId": "sofa_f2_reading",
+        "catalogId": "cat_sofa_lounge",
+        "labelVi": "Sofa Đọc Sách Lầu 2 #5 (3 chỗ)",
+        "floor": 2,
+        "position": [-0.85, 3.6, -3.95],
+        "rotationY": 0,
+        "zone": "cafe",
+        "hotspotType": "table",
+        "photoAngle": {
+          "position": [-0.25, 5.0, -2.25],
+          "lookAt": [-0.85, 4.55, -3.95]
+        }
+      }
+    ]
+  },
+  {
+    "id": "layout_b",
+    "nameVi": "Phương án B — 2 Tầng Chill Sofa & Hẹn Hò (96 m² × 2)",
+    "subtitleVi": "Tầng 1: Hoa & Order · Tầng 2: 2 khu Sofa đôi lãng mạn & Ban công (18 chỗ)",
+    "defaultTheme": "korean",
+    "capacitySeats": 18,
+    "dimensionsM": { "width": 8.0, "length": 12.0, "height": 3.55 },
+    "items": [
+      {
+        "instanceId": "shelf_main",
+        "catalogId": "cat_flower_shelf",
+        "labelVi": "Kệ Hoa Tươi 4 Tầng",
+        "floor": 1,
+        "position": [-3.35, 0, 2.6],
+        "rotationY": 0,
+        "zone": "flower"
+      },
+      {
+        "instanceId": "workbench_main",
+        "catalogId": "cat_workbench",
+        "labelVi": "Bàn Cắm Hoa Thủ Công",
+        "floor": 1,
+        "position": [-2.45, 0, -0.65],
+        "rotationY": 0,
+        "zone": "flower",
+        "hotspotType": "workbench"
+      },
+      {
+        "instanceId": "fridge_main",
+        "catalogId": "cat_flower_fridge",
+        "labelVi": "Tủ Lạnh Bảo Quản Hoa",
+        "floor": 1,
+        "position": [-3.32, 0, -3.95],
+        "rotationY": 0,
+        "zone": "flower",
+        "hotspotType": "fridge"
+      },
+      {
+        "instanceId": "bar_main",
+        "catalogId": "cat_coffee_bar",
+        "labelVi": "Quầy Gọi Cafe & Bánh (Order Tầng 1)",
+        "floor": 1,
+        "position": [3.12, 0, 2.55],
+        "rotationY": 0,
+        "zone": "cafe",
+        "hotspotType": "bar"
+      },
+      {
+        "instanceId": "table_f1_front_tea",
+        "catalogId": "cat_table_round",
+        "labelVi": "Bàn Đợi Đón Nắng Tầng 1 #1 (2 chỗ)",
+        "floor": 1,
+        "position": [-0.88, 0, 4.15],
+        "rotationY": 0,
+        "zone": "cafe",
+        "hotspotType": "table",
+        "photoAngle": {
+          "position": [0.45, 1.38, 3.2],
+          "lookAt": [-0.88, 0.9, 4.15]
+        }
+      },
+      {
+        "instanceId": "table_f2_pair_1",
+        "catalogId": "cat_table_round",
+        "labelVi": "Bàn Đôi Ban Công Lầu 2 #2 (2 chỗ)",
+        "floor": 2,
+        "position": [2.65, 3.6, 2.95],
+        "rotationY": 0,
+        "zone": "cafe",
+        "hotspotType": "table",
+        "photoAngle": {
+          "position": [1.05, 5.0, 3.65],
+          "lookAt": [2.65, 4.5, 2.95]
+        }
+      },
+      {
+        "instanceId": "table_f2_pair_2",
+        "catalogId": "cat_table_round",
+        "labelVi": "Bàn Đôi Ánh Nến Lầu 2 #3 (2 chỗ)",
+        "floor": 2,
+        "position": [-2.75, 3.6, 2.75],
+        "rotationY": 0,
+        "zone": "cafe",
+        "hotspotType": "table",
+        "photoAngle": {
+          "position": [-1.15, 5.0, 3.35],
+          "lookAt": [-2.75, 4.5, 2.75]
+        }
+      },
+      {
+        "instanceId": "table_f2_flower_side",
+        "catalogId": "cat_table_square",
+        "labelVi": "Bàn Trà Cửa Sổ Lầu 2 #4 (4 chỗ)",
+        "floor": 2,
+        "position": [-2.55, 3.6, -0.35],
+        "rotationY": 0,
+        "zone": "cafe",
+        "hotspotType": "table",
+        "photoAngle": {
+          "position": [-0.85, 5.02, 0.55],
+          "lookAt": [-2.55, 4.5, -0.35]
+        }
+      },
+      {
+        "instanceId": "bookshelf_f2_corner",
+        "catalogId": "cat_bookshelf",
+        "labelVi": "Kệ Sách Góc Tĩnh Lặng Lầu 2",
+        "floor": 2,
+        "position": [-3.62, 3.6, -3.95],
+        "rotationY": 0,
+        "zone": "cafe"
+      },
+      {
+        "instanceId": "sofa_f2_back_left",
+        "catalogId": "cat_sofa_lounge",
+        "labelVi": "Sofa Chill Vườn Hoa Lầu 2 #5 (3 chỗ)",
+        "floor": 2,
+        "position": [-1.65, 3.6, -4.55],
+        "rotationY": 0,
+        "zone": "cafe",
+        "hotspotType": "table",
+        "photoAngle": {
+          "position": [-0.65, 5.0, -2.85],
+          "lookAt": [-1.65, 4.5, -4.55]
+        }
+      },
+      {
+        "instanceId": "sofa_f2_back_center",
+        "catalogId": "cat_sofa_lounge",
+        "labelVi": "Sofa Đọc Sách Lầu 2 #6 (3 chỗ)",
+        "floor": 2,
+        "position": [0.75, 3.6, -4.55],
+        "rotationY": 0,
+        "zone": "cafe",
+        "hotspotType": "table",
+        "photoAngle": {
+          "position": [0.35, 5.0, -2.85],
+          "lookAt": [0.75, 4.5, -4.55]
+        }
+      }
+    ]
+  },
+  {
+    "id": "layout_c",
+    "nameVi": "Phương án C — 2 Tầng Workshop Hoa & Cafe (130 m² × 2)",
+    "subtitleVi": "Tầng 1: Kệ hoa đôi, 2 bàn Workshop & Order · Tầng 2: Sảnh Cafe Sách & Ban Công (24 chỗ)",
+    "defaultTheme": "pastel",
+    "capacitySeats": 24,
+    "dimensionsM": { "width": 9.6, "length": 13.5, "height": 3.65 },
+    "items": [
+      {
+        "instanceId": "shelf_front",
+        "catalogId": "cat_flower_shelf",
+        "labelVi": "Kệ Hoa Tươi Đón Nắng #1",
+        "floor": 1,
+        "position": [-4.15, 0, 3.6],
+        "rotationY": 0,
+        "zone": "flower"
+      },
+      {
+        "instanceId": "shelf_mid",
+        "catalogId": "cat_flower_shelf",
+        "labelVi": "Kệ Hoa Nhập Đà Lạt #2",
+        "floor": 1,
+        "position": [-4.15, 0, -0.1],
+        "rotationY": 0,
+        "zone": "flower"
+      },
+      {
+        "instanceId": "workbench_1",
+        "catalogId": "cat_workbench",
+        "labelVi": "Bàn Workshop Cắm Hoa Đôi #1",
+        "floor": 1,
+        "position": [-2.15, 0, 1.65],
+        "rotationY": 0,
+        "zone": "flower",
+        "hotspotType": "workbench"
+      },
+      {
+        "instanceId": "workbench_2",
+        "catalogId": "cat_workbench",
+        "labelVi": "Bàn Workshop Gói Quà #2",
+        "floor": 1,
+        "position": [-2.15, 0, -1.65],
+        "rotationY": 0,
+        "zone": "flower",
+        "hotspotType": "workbench"
+      },
+      {
+        "instanceId": "fridge_main",
+        "catalogId": "cat_flower_fridge",
+        "labelVi": "Tủ Lạnh Bảo Quản Hoa 4–6°C",
+        "floor": 1,
+        "position": [-4.12, 0, -4.35],
+        "rotationY": 0,
+        "zone": "flower",
+        "hotspotType": "fridge"
+      },
+      {
+        "instanceId": "bar_main",
+        "catalogId": "cat_coffee_bar",
+        "labelVi": "Quầy Gọi Cafe & Bánh (Order Tầng 1)",
+        "floor": 1,
+        "position": [3.92, 0, 3.45],
+        "rotationY": 0,
+        "zone": "cafe",
+        "hotspotType": "bar"
+      },
+      {
+        "instanceId": "table_f1_wait",
+        "catalogId": "cat_table_round",
+        "labelVi": "Bàn Đợi Takeaway Tầng 1 #1 (2 chỗ)",
+        "floor": 1,
+        "position": [1.25, 0, 4.15],
+        "rotationY": 0,
+        "zone": "cafe",
+        "hotspotType": "table",
+        "photoAngle": {
+          "position": [-0.25, 1.38, 3.15],
+          "lookAt": [1.25, 0.9, 4.15]
+        }
+      },
+      {
+        "instanceId": "table_f2_win_1",
+        "catalogId": "cat_table_round",
+        "labelVi": "Bàn Cửa Sổ Hoa Hồng Lầu 2 #2 (2 chỗ)",
+        "floor": 2,
+        "position": [3.35, 3.6, 3.25],
+        "rotationY": 0,
+        "zone": "cafe",
+        "hotspotType": "table",
+        "photoAngle": {
+          "position": [1.75, 5.0, 3.85],
+          "lookAt": [3.35, 4.5, 3.25]
+        }
+      },
+      {
+        "instanceId": "table_f2_win_2",
+        "catalogId": "cat_table_square",
+        "labelVi": "Bàn Nhóm Cửa Sổ Lầu 2 #3 (4 chỗ)",
+        "floor": 2,
+        "position": [-3.25, 3.6, 2.35],
+        "rotationY": 0,
+        "zone": "cafe",
+        "hotspotType": "table",
+        "photoAngle": {
+          "position": [-1.55, 5.05, 3.05],
+          "lookAt": [-3.25, 4.5, 2.35]
+        }
+      },
+      {
+        "instanceId": "table_f2_win_3",
+        "catalogId": "cat_table_square",
+        "labelVi": "Bàn Nhóm Vườn Trà Lầu 2 #4 (4 chỗ)",
+        "floor": 2,
+        "position": [-3.25, 3.6, -0.85],
+        "rotationY": 0,
+        "zone": "cafe",
+        "hotspotType": "table",
+        "photoAngle": {
+          "position": [-1.55, 5.05, -0.05],
+          "lookAt": [-3.25, 4.5, -0.85]
+        }
+      },
+      {
+        "instanceId": "table_f2_center_1",
+        "catalogId": "cat_table_round",
+        "labelVi": "Bàn Trà Trung Tâm Lầu 2 #5 (2 chỗ)",
+        "floor": 2,
+        "position": [1.15, 3.6, 1.85],
+        "rotationY": 0,
+        "zone": "cafe",
+        "hotspotType": "table",
+        "photoAngle": {
+          "position": [-0.25, 5.0, 2.65],
+          "lookAt": [1.15, 4.5, 1.85]
+        }
+      },
+      {
+        "instanceId": "table_f2_center_2",
+        "catalogId": "cat_table_square",
+        "labelVi": "Bàn Họp Nhóm Sảnh Giữa Lầu 2 #6 (4 chỗ)",
+        "floor": 2,
+        "position": [0.75, 3.6, -1.25],
+        "rotationY": 0,
+        "zone": "cafe",
+        "hotspotType": "table",
+        "photoAngle": {
+          "position": [-0.75, 5.02, -0.25],
+          "lookAt": [0.75, 4.5, -1.25]
+        }
+      },
+      {
+        "instanceId": "bookshelf_f2_1",
+        "catalogId": "cat_bookshelf",
+        "labelVi": "Thư Viện Sách Nghệ Thuật Lầu 2",
+        "floor": 2,
+        "position": [-4.38, 3.6, -4.65],
+        "rotationY": 0,
+        "zone": "cafe"
+      },
+      {
+        "instanceId": "sofa_f2_lounge_right",
+        "catalogId": "cat_sofa_lounge",
+        "labelVi": "Sofa Đọc Sách Phải Lầu 2 #7 (3 chỗ)",
+        "floor": 2,
+        "position": [1.35, 3.6, -5.25],
+        "rotationY": 0,
+        "zone": "cafe",
+        "hotspotType": "table",
+        "photoAngle": {
+          "position": [0.55, 5.0, -3.55],
+          "lookAt": [1.35, 4.5, -5.25]
+        }
+      },
+      {
+        "instanceId": "sofa_f2_lounge_left",
+        "catalogId": "cat_sofa_lounge",
+        "labelVi": "Sofa Thư Giãn Trái Lầu 2 #8 (3 chỗ)",
+        "floor": 2,
+        "position": [-1.85, 3.6, -5.25],
+        "rotationY": 0,
+        "zone": "cafe",
+        "hotspotType": "table",
+        "photoAngle": {
+          "position": [-0.85, 5.0, -3.55],
+          "lookAt": [-1.85, 4.5, -5.25]
+        }
+      }
+    ]
+  },
+  {
+    "id": "layout_d",
+    "nameVi": "Phương án D — Flagship 2 Tầng Vườn Kính (168 m² × 2)",
+    "subtitleVi": "Tầng 1: Đại sảnh hoa & Quầy Order · Tầng 2: Lounge Cafe, Thư viện & Ban công (34 chỗ)",
+    "defaultTheme": "vintage",
+    "capacitySeats": 34,
+    "dimensionsM": { "width": 11.2, "length": 15.0, "height": 3.8 },
+    "items": [
+      {
+        "instanceId": "shelf_1",
+        "catalogId": "cat_flower_shelf",
+        "labelVi": "Kệ Hoa Tươi Mùa Xuân #1",
+        "floor": 1,
+        "position": [-4.95, 0, 4.3],
+        "rotationY": 0,
+        "zone": "flower"
+      },
+      {
+        "instanceId": "shelf_2",
+        "catalogId": "cat_flower_shelf",
+        "labelVi": "Kệ Hoa Hồng & Tulip #2",
+        "floor": 1,
+        "position": [-4.95, 0, 0.5],
+        "rotationY": 0,
+        "zone": "flower"
+      },
+      {
+        "instanceId": "fridge_1",
+        "catalogId": "cat_flower_fridge",
+        "labelVi": "Tủ Mát Bảo Quản Hoa Nhập Khẩu",
+        "floor": 1,
+        "position": [-4.92, 0, -3.2],
+        "rotationY": 0,
+        "zone": "flower",
+        "hotspotType": "fridge"
+      },
+      {
+        "instanceId": "workbench_island_1",
+        "catalogId": "cat_workbench",
+        "labelVi": "Đảo Cắm Hoa Trung Tâm #1",
+        "floor": 1,
+        "position": [-2.45, 0, 2.5],
+        "rotationY": 0,
+        "zone": "flower",
+        "hotspotType": "workbench"
+      },
+      {
+        "instanceId": "workbench_island_2",
+        "catalogId": "cat_workbench",
+        "labelVi": "Đảo Gói Hoa & Viết Thiệp #2",
+        "floor": 1,
+        "position": [-2.45, 0, -0.6],
+        "rotationY": 0,
+        "zone": "flower",
+        "hotspotType": "workbench"
+      },
+      {
+        "instanceId": "bar_flagship",
+        "catalogId": "cat_coffee_bar",
+        "labelVi": "Quầy Order Specialty Espresso (Tầng 1)",
+        "floor": 1,
+        "position": [4.72, 0, 4.15],
+        "rotationY": 0,
+        "zone": "cafe",
+        "hotspotType": "bar"
+      },
+      {
+        "instanceId": "table_f1_wait",
+        "catalogId": "cat_table_round",
+        "labelVi": "Bàn Trà Lối Hoa Tầng 1 #1 (2 chỗ)",
+        "floor": 1,
+        "position": [1.55, 0, 4.55],
+        "rotationY": 0,
+        "zone": "cafe",
+        "hotspotType": "table",
+        "photoAngle": {
+          "position": [0.1, 1.4, 5.2],
+          "lookAt": [1.55, 0.9, 4.55]
+        }
+      },
+      {
+        "instanceId": "table_f2_flag_1",
+        "catalogId": "cat_table_round",
+        "labelVi": "Bàn Đôi Đón Nắng Lầu 2 #2 (2 chỗ)",
+        "floor": 2,
+        "position": [4.15, 3.6, 4.15],
+        "rotationY": 0,
+        "zone": "cafe",
+        "hotspotType": "table",
+        "photoAngle": {
+          "position": [2.5, 5.02, 4.85],
+          "lookAt": [4.15, 4.5, 4.15]
+        }
+      },
+      {
+        "instanceId": "table_f2_flag_2",
+        "catalogId": "cat_table_square",
+        "labelVi": "Bàn Nhóm Cửa Kính Lầu 2 #3 (4 chỗ)",
+        "floor": 2,
+        "position": [-3.95, 3.6, 3.45],
+        "rotationY": 0,
+        "zone": "cafe",
+        "hotspotType": "table",
+        "photoAngle": {
+          "position": [-2.15, 5.05, 4.25],
+          "lookAt": [-3.95, 4.5, 3.45]
+        }
+      },
+      {
+        "instanceId": "table_f2_flag_3",
+        "catalogId": "cat_table_square",
+        "labelVi": "Bàn Nhóm Gia Đình Lầu 2 #4 (4 chỗ)",
+        "floor": 2,
+        "position": [-3.95, 3.6, 0.35],
+        "rotationY": 0,
+        "zone": "cafe",
+        "hotspotType": "table",
+        "photoAngle": {
+          "position": [-2.15, 5.05, 1.15],
+          "lookAt": [-3.95, 4.5, 0.35]
+        }
+      },
+      {
+        "instanceId": "table_f2_patio_1",
+        "catalogId": "cat_table_round",
+        "labelVi": "Bàn Trà Cửa Ban Công Lầu 2 #5 (2 chỗ)",
+        "floor": 2,
+        "position": [1.55, 3.6, 4.25],
+        "rotationY": 0,
+        "zone": "cafe",
+        "hotspotType": "table",
+        "photoAngle": {
+          "position": [0.1, 5.0, 5.0],
+          "lookAt": [1.55, 4.5, 4.25]
+        }
+      },
+      {
+        "instanceId": "table_f2_patio_2",
+        "catalogId": "cat_table_square",
+        "labelVi": "Bàn Trà Chiều Sảnh Giữa Lầu 2 #6 (4 chỗ)",
+        "floor": 2,
+        "position": [1.45, 3.6, 1.35],
+        "rotationY": 0,
+        "zone": "cafe",
+        "hotspotType": "table",
+        "photoAngle": {
+          "position": [-0.25, 5.05, 2.25],
+          "lookAt": [1.45, 4.5, 1.35]
+        }
+      },
+      {
+        "instanceId": "table_f2_patio_3",
+        "catalogId": "cat_table_square",
+        "labelVi": "Bàn Tiệc Trà Hoa Lầu 2 #7 (4 chỗ)",
+        "floor": 2,
+        "position": [1.15, 3.6, -1.65],
+        "rotationY": 0,
+        "zone": "cafe",
+        "hotspotType": "table",
+        "photoAngle": {
+          "position": [-0.55, 5.05, -0.75],
+          "lookAt": [1.15, 4.5, -1.65]
+        }
+      },
+      {
+        "instanceId": "table_f2_flower_nook",
+        "catalogId": "cat_table_round",
+        "labelVi": "Bàn Đôi Góc Tranh Lầu 2 #8 (2 chỗ)",
+        "floor": 2,
+        "position": [-2.35, 3.6, -3.05],
+        "rotationY": 0,
+        "zone": "cafe",
+        "hotspotType": "table",
+        "photoAngle": {
+          "position": [-0.85, 5.0, -2.25],
+          "lookAt": [-2.35, 4.5, -3.05]
+        }
+      },
+      {
+        "instanceId": "bookshelf_flag_1",
+        "catalogId": "cat_bookshelf",
+        "labelVi": "Kệ Sách Nghệ Thuật Lầu 2 #1",
+        "floor": 2,
+        "position": [-5.2, 3.6, -3.2],
+        "rotationY": 0,
+        "zone": "cafe"
+      },
+      {
+        "instanceId": "bookshelf_flag_2",
+        "catalogId": "cat_bookshelf",
+        "labelVi": "Kệ Sách Văn Học Lầu 2 #2",
+        "floor": 2,
+        "position": [-5.2, 3.6, -5.45],
+        "rotationY": 0,
+        "zone": "cafe"
+      },
+      {
+        "instanceId": "armchair_1",
+        "catalogId": "cat_armchair",
+        "labelVi": "Ghế Bành Đọc Sách Lầu 2 #9 (1 chỗ)",
+        "floor": 2,
+        "position": [-3.65, 3.6, -5.95],
+        "rotationY": -0.35,
+        "zone": "cafe",
+        "hotspotType": "table",
+        "photoAngle": {
+          "position": [-2.1, 4.98, -4.7],
+          "lookAt": [-3.65, 4.5, -5.95]
+        }
+      },
+      {
+        "instanceId": "sofa_flag_right",
+        "catalogId": "cat_sofa_lounge",
+        "labelVi": "Sofa Lounge Sảnh Sau Lầu 2 #10 (3 chỗ)",
+        "floor": 2,
+        "position": [1.85, 3.6, -6.15],
+        "rotationY": 0,
+        "zone": "cafe",
+        "hotspotType": "table",
+        "photoAngle": {
+          "position": [0.75, 5.02, -4.35],
+          "lookAt": [1.85, 4.5, -6.15]
+        }
+      },
+      {
+        "instanceId": "sofa_flag_left",
+        "catalogId": "cat_sofa_lounge",
+        "labelVi": "Sofa Lounge Vườn Hoa Lầu 2 #11 (3 chỗ)",
+        "floor": 2,
+        "position": [-1.15, 3.6, -6.15],
+        "rotationY": 0,
+        "zone": "cafe",
+        "hotspotType": "table",
+        "photoAngle": {
+          "position": [0.15, 5.02, -4.35],
+          "lookAt": [-1.15, 4.5, -6.15]
+        }
+      }
+    ]
+  }
+]

@@ -1,0 +1,62 @@
+/* ==========================================================================
+   Bloom & Brew Design System — Three-Layer CSS Tokens
+   Layer 1: Primitive -> Layer 2: Semantic -> Layer 3: Component & Slide
+   ========================================================================== */
+
+:root {
+  /* Layer 1: Primitive Tokens */
+  --primitive-espresso-900: #2A1B14;
+  --primitive-espresso-800: #4A3228;
+  --primitive-espresso-600: #6E5346;
+  --primitive-cream-50: #FDF8F3;
+  --primitive-cream-100: #FAF1E6;
+  --primitive-cream-200: #EFE4D8;
+  --primitive-cream-300: #E6D7C8;
+  --primitive-blush-600: #9E4255;
+  --primitive-blush-500: #C95F73;
+  --primitive-blush-200: #F4D4D4;
+  --primitive-blush-100: #FCE9ED;
+  --primitive-sage-600: #3B5E40;
+  --primitive-sage-500: #7A9E7E;
+  --primitive-sage-100: #EBF3EC;
+  --primitive-gold-500: #C87D55;
+  --primitive-gold-400: #D8A262;
+  --primitive-white: #FFFFFF;
+
+  --radius-sm: 0.5rem;
+  --radius-md: 0.875rem;
+  --radius-lg: 1.25rem;
+  --radius-xl: 1.5rem;
+  --radius-pill: 9999px;
+
+  /* Layer 2: Semantic Tokens */
+  --color-primary: var(--primitive-espresso-800);
+  --color-primary-dark: var(--primitive-espresso-900);
+  --color-accent: var(--primitive-blush-500);
+  --color-accent-dark: var(--primitive-blush-600);
+  --color-accent-soft: var(--primitive-blush-100);
+  --color-botanical: var(--primitive-sage-500);
+  --color-botanical-soft: var(--primitive-sage-100);
+  --color-warm-craft: var(--primitive-gold-500);
+  --color-bg: var(--primitive-cream-50);
+  --color-surface: var(--primitive-white);
+  --color-surface-muted: var(--primitive-cream-100);
+  --color-border: var(--primitive-cream-300);
+  --color-text: var(--primitive-espresso-800);
+  --color-text-muted: var(--primitive-espresso-600);
+
+  --typography-font-heading: 'Playfair Display', Georgia, Cambria, serif;
+  --typography-font-body: 'Be Vietnam Pro', Inter, system-ui, -apple-system, sans-serif;
+
+  /* Layer 3: Component & Slide Presentation Tokens */
+  --slide-bg: var(--color-bg);
+  --slide-card-bg: var(--color-surface);
+  --slide-accent: var(--color-accent);
+  --slide-heading: var(--color-primary);
+  --slide-body: var(--color-text-muted);
+  --button-primary-bg: var(--color-primary);
+  --button-primary-fg: var(--color-bg);
+  --button-floral-bg: var(--color-accent);
+  --card-border: var(--color-border);
+  --card-radius: var(--radius-xl);
+}

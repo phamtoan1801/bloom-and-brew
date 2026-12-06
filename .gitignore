@@ -1,0 +1,10 @@
+node_modules/
+dist/
+assets-raw/
+.env
+.env.local
+.DS_Store
+*.log
+*.tsbuildinfo
+artifacts/
+.netlify/

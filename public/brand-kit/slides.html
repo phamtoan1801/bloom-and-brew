@@ -1,0 +1,324 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Bloom & Brew — Brand & Spatial Architecture Presentation</title>
+  <link rel="stylesheet" href="./design-tokens.css" />
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background: var(--slide-bg);
+      color: var(--color-text);
+      font-family: var(--typography-font-body);
+      height: 100dvh;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+    .progress-track {
+      height: 5px;
+      width: 100%;
+      background: var(--color-surface-muted);
+    }
+    .progress-bar {
+      height: 100%;
+      background: var(--color-accent);
+      transition: width 0.35s ease;
+    }
+    .deck {
+      flex: 1;
+      min-height: 0;
+      overflow-y: auto;
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 1.1rem 1.5rem;
+    }
+    .slide {
+      display: none;
+      width: 100%;
+      max-width: 1080px;
+      text-align: center;
+      animation: fadeSlide 0.45s ease;
+    }
+    .slide.active {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 1.5rem;
+    }
+    @keyframes fadeSlide {
+      from { opacity: 0; transform: translateY(14px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .pill {
+      display: inline-block;
+      padding: 0.35rem 1rem;
+      border-radius: var(--radius-pill);
+      background: var(--color-accent-soft);
+      color: var(--color-accent-dark);
+      font-size: 0.8rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+    h1, h2 {
+      font-family: var(--typography-font-heading);
+      color: var(--slide-heading);
+      line-height: 1.2;
+    }
+    h1 { font-size: clamp(2.2rem, 4.5vw, 3.6rem); }
+    h2 { font-size: clamp(1.8rem, 3.4vw, 2.7rem); }
+    p.lead {
+      max-width: 720px;
+      color: var(--slide-body);
+      font-size: 1.08rem;
+      line-height: 1.65;
+    }
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 1.5rem;
+      width: 100%;
+      align-items: center;
+    }
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 1.25rem;
+      width: 100%;
+    }
+    .card {
+      background: var(--slide-card-bg);
+      border: 1px solid var(--card-border);
+      border-radius: var(--card-radius);
+      padding: 1.5rem;
+      box-shadow: 0 12px 32px rgba(74, 50, 40, 0.07);
+    }
+    .card img {
+      width: 100%;
+      height: 220px;
+      object-fit: cover;
+      border-radius: var(--radius-lg);
+      margin-bottom: 0.9rem;
+    }
+    .swatch-row {
+      display: flex;
+      justify-content: center;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+    .swatch {
+      width: 135px;
+      padding: 1rem;
+      border-radius: var(--radius-lg);
+      background: var(--slide-card-bg);
+      border: 1px solid var(--card-border);
+    }
+    .swatch-dot {
+      height: 54px;
+      border-radius: var(--radius-md);
+      margin-bottom: 0.6rem;
+    }
+    .chart-box {
+      width: 100%;
+      max-width: 760px;
+      height: 320px;
+      background: var(--slide-card-bg);
+      border: 1px solid var(--card-border);
+      border-radius: var(--card-radius);
+      padding: 1.25rem;
+    }
+    footer.nav {
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0.65rem 1.5rem;
+      border-top: 1px solid var(--card-border);
+      background: var(--slide-card-bg);
+    }
+    .btn {
+      padding: 0.55rem 1.2rem;
+      border-radius: var(--radius-pill);
+      border: 1px solid var(--card-border);
+      background: var(--button-primary-bg);
+      color: var(--button-primary-fg);
+      font-weight: 600;
+      cursor: pointer;
+      text-decoration: none;
+      font-size: 0.85rem;
+    }
+    .btn-ghost {
+      background: var(--color-surface-muted);
+      color: var(--color-primary);
+    }
+  </style>
+</head>
+<body>
+  <div class="progress-track"><div id="progressBar" class="progress-bar" style="width: 16%"></div></div>
+
+  <main class="deck">
+    <!-- Slide 1: Cover -->
+    <section class="slide active">
+      <span class="pill">Brand Identity · 3D Spatial Architecture · Gift Edition</span>
+      <img src="/images/brand/logo-main.jpg" alt="Bloom & Brew Logo" style="width: 132px; height: 132px; border-radius: 28px; object-fit: cover; border: 3px solid var(--card-border);" />
+      <h1>Bloom &amp; Brew</h1>
+      <p class="lead">
+        Tổ hợp <strong>Tiệm Hoa Tươi Đà Lạt &amp; Cà Phê Thủ Công</strong> — từ món quà lãng mạn dành tặng người thương đến hệ thống nhận diện thương hiệu &amp; không gian 3D mở rộng 168 m².
+      </p>
+    </section>
+
+    <!-- Slide 2: Brand Philosophy & Tokens -->
+    <section class="slide">
+      <span class="pill">01 · Nhận Diện &amp; Design Tokens 3 Lớp</span>
+      <h2>Bảng Màu Cảm Xúc &amp; Kiến Trúc Token</h2>
+      <p class="lead">Hệ thống token chuẩn 3 lớp (Primitive → Semantic → Component) đồng bộ xuyên suốt ứng dụng 3D, bản đồ 2D và ấn phẩm in ấn.</p>
+      <div class="swatch-row">
+        <div class="swatch"><div class="swatch-dot" style="background: var(--color-primary)"></div><strong>Espresso</strong><br/><small>#4A3228</small></div>
+        <div class="swatch"><div class="swatch-dot" style="background: var(--color-accent)"></div><strong>Pastel Rose</strong><br/><small>#C95F73</small></div>
+        <div class="swatch"><div class="swatch-dot" style="background: var(--color-botanical)"></div><strong>Sage Leaf</strong><br/><small>#7A9E7E</small></div>
+        <div class="swatch"><div class="swatch-dot" style="background: var(--color-warm-craft)"></div><strong>Croissant</strong><br/><small>#C87D55</small></div>
+        <div class="swatch"><div class="swatch-dot" style="background: var(--color-bg); border: 1px solid var(--card-border)"></div><strong>Oat Cream</strong><br/><small>#FDF8F3</small></div>
+      </div>
+    </section>
+
+    <!-- Slide 3: CIP Deliverables -->
+    <section class="slide">
+      <span class="pill">02 · Bộ Nhận Diện Thương Hiệu Đồng Bộ (CIP)</span>
+      <h2>Chạm Vào Mọi Điểm Trải Nghiệm</h2>
+      <div class="grid-2">
+        <div class="card">
+          <img src="/images/brand/cip-cup-sleeve.jpg" alt="Cup Sleeve CIP" />
+          <h3>Bao Bì F&amp;B &amp; Thiệp Niêm Sáp</h3>
+          <p class="lead" style="font-size: 0.92rem; margin-top: 0.4rem;">Ly giấy kraft kèm đai hồng phấn dập logo, phong bì thiệp hoa đóng dấu sáp thủ công.</p>
+        </div>
+        <div class="card">
+          <img src="/images/brand/cip-cards-apron.jpg" alt="Apron & Tote CIP" />
+          <h3>Tạp Dề Linen, Túi Tote &amp; Thẻ Tích Điểm</h3>
+          <p class="lead" style="font-size: 0.92rem; margin-top: 0.4rem;">Đồng phục vải linen tự nhiên cho Florist, túi vải canvas thân thiện môi trường &amp; name card mỹ thuật.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Slide 4: Chart.js Spatial Expansion -->
+    <section class="slide">
+      <span class="pill">03 · Mở Rộng Quy Mô Không Gian (79 m² → 168 m²)</span>
+      <h2>So Sánh 4 Phương Án Kiến Trúc Mặt Bằng</h2>
+      <div class="chart-box">
+        <canvas id="layoutChart"></canvas>
+      </div>
+    </section>
+
+    <!-- Slide 5: Chart.js Revenue & Experience Mix -->
+    <section class="slide">
+      <span class="pill">04 · Mô Hình Kết Hợp Hoa Tươi × Specialty Cafe</span>
+      <h2>Cơ Cấu Giá Trị Trải Nghiệm Khách Hàng</h2>
+      <div class="chart-box" style="max-width: 560px;">
+        <canvas id="mixChart"></canvas>
+      </div>
+    </section>
+
+    <!-- Slide 6: Real Botanical & Cafe Space -->
+    <section class="slide">
+      <span class="pill">05 · Không Gian 3D PBR &amp; Studio Tự Cắm Bó Hoa</span>
+      <h2>Sẵn Sàng Trải Nghiệm Ngay Hôm Nay</h2>
+      <div class="card" style="max-width: 780px;">
+        <img src="/images/brand/banner-hero.jpg" alt="Bloom & Brew Hero" style="height: 250px;" />
+        <p class="lead" style="font-size: 0.96rem; margin: 0 auto 1rem;">
+          Dạo bước tự do giữa tiệm hoa ngập nắng, ngắm bình pha lê khúc xạ ánh sáng, thử 4 mặt bằng tới 168 m² và tự tay gói bó hoa 3D tặng người thương.
+        </p>
+        <a href="/" class="btn">Mở Không Gian 3D Bloom &amp; Brew →</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="nav">
+    <a href="/" class="btn btn-ghost">← Quay lại Web 3D</a>
+    <span id="counter" style="font-weight: 700; font-size: 0.9rem;">1 / 6</span>
+    <div style="display: flex; gap: 0.5rem;">
+      <button class="btn btn-ghost" onclick="go(-1)">Trước</button>
+      <button class="btn" onclick="go(1)">Tiếp theo →</button>
+    </div>
+  </footer>
+
+  <script>
+    const slides = Array.from(document.querySelectorAll('.slide'));
+    const bar = document.getElementById('progressBar');
+    const counter = document.getElementById('counter');
+    let idx = 0;
+    let chartsRendered = false;
+
+    function update() {
+      slides.forEach((s, i) => s.classList.toggle('active', i === idx));
+      bar.style.width = (((idx + 1) / slides.length) * 100) + '%';
+      counter.textContent = (idx + 1) + ' / ' + slides.length;
+      if ((idx === 3 || idx === 4) && !chartsRendered) {
+        renderCharts();
+        chartsRendered = true;
+      }
+    }
+
+    function go(step) {
+      idx = (idx + step + slides.length) % slides.length;
+      update();
+    }
+
+    window.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowRight' || e.key === ' ') go(1);
+      if (e.key === 'ArrowLeft') go(-1);
+    });
+
+    function renderCharts() {
+      if (!window.Chart) return;
+      new Chart(document.getElementById('layoutChart'), {
+        type: 'bar',
+        data: {
+          labels: ['PA A: Tiêu Chuẩn', 'PA B: Chill Sofa', 'PA C: Workshop Rộng', 'PA D: Flagship Vườn Kính'],
+          datasets: [
+            {
+              label: 'Diện tích (m²)',
+              data: [79, 96, 130, 168],
+              backgroundColor: '#C95F73',
+              borderRadius: 8
+            },
+            {
+              label: 'Sức chứa (Chỗ ngồi)',
+              data: [11, 16, 22, 30],
+              backgroundColor: '#4A3228',
+              borderRadius: 8
+            }
+          ]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: { legend: { position: 'top' } }
+        }
+      });
+
+      new Chart(document.getElementById('mixChart'), {
+        type: 'doughnut',
+        data: {
+          labels: ['Hoa Tươi & Bó Hoa Thiết Kế (45%)', 'Specialty Coffee & Trà Hoa (35%)', 'Bánh Pháp & Workshop Cuối Tuần (20%)'],
+          datasets: [{
+            data: [45, 35, 20],
+            backgroundColor: ['#C95F73', '#4A3228', '#7A9E7E'],
+            borderWidth: 2,
+            borderColor: '#FFFFFF'
+          }]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: { legend: { position: 'bottom' } }
+        }
+      });
+    }
+  </script>
+</body>
+</html>
