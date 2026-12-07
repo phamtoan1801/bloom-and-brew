@@ -23,3 +23,11 @@ All `.glb` models in this folder are open-source 3D PBR assets sourced from **Kh
 | `cafe/cafe-donut.glb` | [Quaternius Food Pack (CC0)](https://quaternius.com/) | Coffee bar glass showcase glazed donut |
 | `cafe/cafe-donut-pink.glb` | [Quaternius Food Pack (CC0)](https://quaternius.com/) | Coffee bar glass showcase strawberry donut |
 | `cafe/cafe-vase.glb` | [Quaternius Furniture Pack (CC0)](https://quaternius.com/) | Coffee bar center ordering bay bud vase |
+| `decor/decor-bookcase.glb` | [Quaternius Furniture Pack (CC0)](https://quaternius.com/) | Under-stair tall rear bookcase |
+| `decor/decor-chair.glb` | [Quaternius Furniture Pack (CC0)](https://quaternius.com/) | Under-stair cozy reading nook armchair |
+| `decor/decor-plant.glb` | [Quaternius Furniture Pack (CC0)](https://quaternius.com/) | Under-stair corner botanical plant |
+| `decor/decor-lamp2.glb` | [Quaternius Furniture Pack (CC0)](https://quaternius.com/) | Under-stair warm reading lamp |
+| `decor/decor-radio.glb` | [Quaternius Survival Pack (CC0)](https://quaternius.com/) | Under-stair vintage radio accent |
+| `decor/decor-book-open.glb` | [Quaternius Fantasy Pack (CC0)](https://quaternius.com/) | Under-stair open reading book |
+| `decor/decor-crate.glb` | [Quaternius Village Pack (CC0)](https://quaternius.com/) | Under-stair florist storage crate |
+| `decor/decor-stool.glb` | [Quaternius Furniture Pack (CC0)](https://quaternius.com/) | Under-stair wooden side stool |

@@ -12,7 +12,6 @@ import {
 } from '../../engine/proceduralTextures';
 import { useGameConfigStore } from '../../stores/useGameConfigStore';
 import { useLayoutStore } from '../../stores/useLayoutStore';
-import { useNavigationStore } from '../../stores/useNavigationStore';
 import { useSceneStore } from '../../stores/useSceneStore';
 
 function PassingCarGlb({
@@ -729,12 +728,6 @@ export function StreetNeighborhood() {
   const timeOfDay = useSceneStore((s) => s.timeOfDay);
   const activeLayout = useLayoutStore((s) => s.activeLayout);
   const reducedMotion = useGameConfigStore((s) => s.reducedMotion);
-  const currentZone = useNavigationStore((s) => s.currentZone);
-  const navMode = useNavigationStore((s) => s.mode);
-
-  const isDeepIndoor =
-    navMode !== 'overview' &&
-    (currentZone === 'floor1' || currentZone === 'stairs' || currentZone === 'floor2');
 
   const lighting = LIGHTING_PRESETS[timeOfDay];
   const dims = useMemo(() => getEffectiveShopDimensions(activeLayout), [activeLayout]);
@@ -1118,8 +1111,8 @@ export function StreetNeighborhood() {
         />
       </mesh>
 
-      {/* Distant boulevard, skyline & neighbor rowhouses culled during deep indoor view */}
-      <group visible={!isDeepIndoor}>
+      {/* Distant boulevard, skyline & neighbor rowhouses always visible through storefront glass */}
+      <group>
         <DistantCitySkyline timeOfDay={timeOfDay} />
 
         {/* Instanced Road Dashes & Zebra Crosswalk (1 draw call!) */}

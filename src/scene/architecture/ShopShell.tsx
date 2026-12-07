@@ -19,9 +19,24 @@ import { useLayoutStore } from '../../stores/useLayoutStore';
 import { useNavigationStore } from '../../stores/useNavigationStore';
 import { useSceneStore } from '../../stores/useSceneStore';
 import { useVfxStore } from '../../stores/useVfxStore';
+import { FREE_GLB_MODELS, GlbFurnitureModel } from '../zones/GlbFurnitureModel';
 
 const HANGING_POT_GEOM = createLatheVaseGeometry(0.115, 0.135, 0.17, 18);
 const HANGING_LEAF_GEOM = createLeafGeometry(0.088, 0.046, 5, 7);
+
+function createSeamlessArchGeometry(width: number, straightH: number, depth: number): THREE.ExtrudeGeometry {
+  const hw = width / 2;
+  const shape = new THREE.Shape();
+  shape.moveTo(-hw, 0);
+  shape.lineTo(hw, 0);
+  shape.lineTo(hw, straightH);
+  shape.absarc(0, straightH, hw, 0, Math.PI, false);
+  shape.lineTo(-hw, 0);
+  return new THREE.ExtrudeGeometry(shape, { depth, bevelEnabled: false, curveSegments: 36 });
+}
+
+const SEAMLESS_ARCH_GEOM = createSeamlessArchGeometry(2.44, 2.02, 0.032);
+const SEAMLESS_ARCH_RIM_GEOM = createSeamlessArchGeometry(2.52, 2.02, 0.018);
 
 function HangingPlant({
   position,
@@ -494,6 +509,7 @@ function RealPhotoDecorLayer({
     '/images/menu/rose-latte.jpg',
     '/images/brand/cip-cup-sleeve.jpg',
     '/images/brand/cip-cards-apron.jpg',
+    '/images/brand/checkin-banner.jpg',
   ]);
 
   useMemo(() => {
@@ -503,7 +519,7 @@ function RealPhotoDecorLayer({
     });
   }, [textures]);
 
-  const [logoTex, roseTex, tulipTex, latteTex, cipCupTex, cipCardsTex] = textures;
+  const [logoTex, roseTex, tulipTex, latteTex, cipCupTex, cipCardsTex, checkinBannerTex] = textures;
   const frameXOffset = Math.min(W * 0.3, W / 2 - 0.85);
 
   const floor1Frames = [
@@ -522,11 +538,39 @@ function RealPhotoDecorLayer({
 
   return (
     <group name="RealPhotoDecorLayer">
-      {/* Floor 1 Round Brand Logo Medallion & Cozy Check-in Arch Niche */}
-      <group position={[0, 2.95, -L / 2 + T / 2 + 0.035]}>
+      {/* Editorial Botanical Banner Mounted Inside Arch + Brass Gallery Picture Light */}
+      <group position={[0, 0, -L / 2 + T / 2 + 0.05]}>
+        {/* Brass-framed botanical gallery canvas */}
+        <mesh position={[0, 1.46, 0]}>
+          <boxGeometry args={[2.16, 2.86, 0.012]} />
+          <meshStandardMaterial color="#C89F68" metalness={0.68} roughness={0.32} />
+        </mesh>
+        <mesh position={[0, 1.46, 0.008]}>
+          <planeGeometry args={[2.08, 2.78]} />
+          <meshStandardMaterial map={checkinBannerTex} roughness={0.86} />
+        </mesh>
+        {/* Miniature Brass Gallery Light above Crest */}
+        <group position={[0, 3.3, 0.1]}>
+          <mesh position={[0, 0, -0.06]} rotation={[Math.PI / 2, 0, 0]}>
+            <cylinderGeometry args={[0.01, 0.01, 0.14, 8]} />
+            <meshStandardMaterial color="#C89F68" metalness={0.75} roughness={0.28} />
+          </mesh>
+          <mesh rotation={[0, 0, Math.PI / 2]}>
+            <cylinderGeometry args={[0.022, 0.022, 0.34, 12]} />
+            <meshStandardMaterial color="#C89F68" metalness={0.75} roughness={0.28} />
+          </mesh>
+          <mesh position={[0, -0.018, 0]}>
+            <boxGeometry args={[0.3, 0.01, 0.018]} />
+            <meshStandardMaterial color="#FFF3D6" emissive="#FFC978" emissiveIntensity={1.6} />
+          </mesh>
+        </group>
+      </group>
+
+      {/* Floor 1 Round Brand Logo Medallion */}
+      <group position={[0, 2.96, -L / 2 + T / 2 + 0.065]}>
         <mesh rotation={[Math.PI / 2, 0, 0]} castShadow>
           <cylinderGeometry args={[0.29, 0.29, 0.03, 28]} />
-          <meshStandardMaterial color="#C89F68" metalness={0.62} roughness={0.32} />
+          <meshStandardMaterial color="#C89F68" metalness={0.68} roughness={0.3} />
         </mesh>
         <mesh position={[0, 0, 0.017]}>
           <circleGeometry args={[0.265, 28]} />
@@ -534,42 +578,76 @@ function RealPhotoDecorLayer({
         </mesh>
       </group>
 
-      {/* Check-in Arch Console Niche + Subtle Dedication Plaque */}
-      <group position={[0, 0, -L / 2 + T / 2 + 0.22]}>
-        <RoundedBox args={[1.38, 0.72, 0.34]} radius={0.02} position={[0, 0.36, 0]} receiveShadow>
-          <meshStandardMaterial color="#EFE3D5" roughness={0.78} />
+      {/* Fluted Walnut & Cream-Terrazzo Check-in Credenza + Double-Framed Founder Plaque */}
+      <group position={[0, 0, -L / 2 + T / 2 + 0.26]}>
+        {/* Tapered Brass Legs */}
+        {[
+          [-0.68, -0.14],
+          [0.68, -0.14],
+          [-0.68, 0.14],
+          [0.68, 0.14],
+        ].map(([lx, lz], i) => (
+          <mesh key={`cleg-${i}`} position={[lx, 0.07, lz]} castShadow>
+            <cylinderGeometry args={[0.02, 0.014, 0.14, 10]} />
+            <meshStandardMaterial color="#C89F68" metalness={0.75} roughness={0.28} />
+          </mesh>
+        ))}
+        {/* Walnut Cabinet Body */}
+        <RoundedBox args={[1.52, 0.56, 0.36]} radius={0.02} position={[0, 0.42, 0]} castShadow receiveShadow>
+          <meshPhysicalMaterial color="#5C3A28" roughness={0.54} clearcoat={0.18} />
         </RoundedBox>
-        <RoundedBox args={[1.44, 0.045, 0.38]} radius={0.012} position={[0, 0.73, 0]} castShadow>
-          <meshPhysicalMaterial color="#8F6344" roughness={0.5} clearcoat={0.22} />
-        </RoundedBox>
-        <RoundedBox args={[0.24, 0.16, 0.22]} radius={0.015} position={[-0.42, 0.83, 0]}>
-          <meshStandardMaterial color="#F1C3CC" roughness={0.72} />
-        </RoundedBox>
-        <RoundedBox args={[0.18, 0.12, 0.18]} radius={0.015} position={[-0.38, 0.97, 0.02]} rotation={[0, 0.35, 0]}>
-          <meshStandardMaterial color="#F8E7D2" roughness={0.72} />
-        </RoundedBox>
-        <mesh position={[0.42, 0.86, 0]}>
-          <cylinderGeometry args={[0.055, 0.07, 0.22, 12]} />
-          <meshPhysicalMaterial color="#FAF3EB" roughness={0.28} clearcoat={0.45} />
+        {/* Brass Trim Accent */}
+        <mesh position={[0, 0.15, 0.182]}>
+          <boxGeometry args={[1.48, 0.02, 0.01]} />
+          <meshStandardMaterial color="#C89F68" metalness={0.75} roughness={0.28} />
         </mesh>
-        <mesh position={[0.42, 1.0, 0]}>
-          <dodecahedronGeometry args={[0.1, 1]} />
-          <meshStandardMaterial color="#E88B9C" roughness={0.76} />
-        </mesh>
-        <RoundedBox args={[0.62, 0.18, 0.02]} radius={0.01} position={[0, 1.48, -0.18]}>
-          <meshStandardMaterial color="#4A3228" roughness={0.62} />
+        {/* Cream Terrazzo Top */}
+        <RoundedBox args={[1.58, 0.045, 0.4]} radius={0.012} position={[0, 0.72, 0]} castShadow receiveShadow>
+          <meshPhysicalMaterial color="#F7EFE4" roughness={0.28} clearcoat={0.42} />
         </RoundedBox>
-        <Text position={[0, 1.505, -0.165]} fontSize={0.044} color="#F7D9A8" anchorX="center" anchorY="middle">
-          Founder: Đặng Việt Nhơn
-        </Text>
-        <Text position={[0, 1.445, -0.165]} fontSize={0.032} color="#F3D9D4" anchorX="center" anchorY="middle">
-          Gửi tặng từ Lưu Phạm Toàn
-        </Text>
-        {/* Interactive Secret Wax-Sealed Love Letter Envelope */}
+
+        {/* Left: Real CC0 Glass Vase Flowers */}
+        <GlbFurnitureModel
+          url={FREE_GLB_MODELS.glassVaseFlowers}
+          position={[-0.5, 0.742, 0]}
+          targetHeight={0.42}
+          castShadow={false}
+        />
+
+        {/* Right: Satin Gift Boxes + CC0 Hurricane Candle & Warm Lamp */}
+        <RoundedBox args={[0.2, 0.12, 0.18]} radius={0.012} position={[0.42, 0.8, -0.02]}>
+          <meshStandardMaterial color="#F1C3CC" roughness={0.68} />
+        </RoundedBox>
+        <GlbFurnitureModel
+          url={FREE_GLB_MODELS.hurricaneCandle}
+          position={[0.6, 0.742, 0.05]}
+          targetHeight={0.2}
+          emissiveTint="#FFBD63"
+          emissiveIntensity={1.15}
+          castShadow={false}
+        />
+
+        {/* Double-Framed Brushed-Brass & Cream-Cotton Founder Plaque */}
+        <group position={[0, 1.48, -0.185]}>
+          <RoundedBox args={[0.78, 0.24, 0.018]} radius={0.012} castShadow>
+            <meshStandardMaterial color="#C89F68" metalness={0.75} roughness={0.28} />
+          </RoundedBox>
+          <RoundedBox args={[0.72, 0.19, 0.022]} radius={0.008} position={[0, 0, 0.004]}>
+            <meshStandardMaterial color="#FDF8F3" roughness={0.82} />
+          </RoundedBox>
+          <Text position={[0, 0.03, 0.018]} fontSize={0.046} color="#3D281F" anchorX="center" anchorY="middle">
+            Founder: Đặng Việt Nhơn
+          </Text>
+          <Text position={[0, -0.032, 0.018]} fontSize={0.032} color="#8E3A4D" anchorX="center" anchorY="middle">
+            Món quà từ Lưu Phạm Toàn
+          </Text>
+        </group>
+
+        {/* Interactive Secret Wax-Sealed Love Letter Envelope on Brass Display Easel */}
         <group
           name="secret-love-letter"
-          position={[0, 0.77, 0.04]}
-          rotation={[0, 0.14, 0]}
+          position={[0, 0.755, 0.04]}
+          rotation={[-0.18, 0.1, 0]}
           onClick={(e) => {
             e.stopPropagation();
             audioManager.playCelebrationChime();
@@ -577,18 +655,21 @@ function RealPhotoDecorLayer({
             useInteractionStore.getState().openPanel('love-letter');
           }}
         >
-          <RoundedBox args={[0.24, 0.022, 0.16]} radius={0.005} castShadow>
-            <meshStandardMaterial color="#FFF6EC" roughness={0.7} />
+          <RoundedBox args={[0.26, 0.024, 0.18]} radius={0.006} castShadow>
+            <meshStandardMaterial color="#FFF6EC" roughness={0.68} />
           </RoundedBox>
-          <mesh position={[0, 0.015, 0.01]}>
-            <cylinderGeometry args={[0.026, 0.026, 0.01, 14]} />
+          <mesh position={[0, 0.016, 0.01]}>
+            <cylinderGeometry args={[0.028, 0.028, 0.012, 14]} />
             <meshStandardMaterial
               color="#B84E64"
               emissive="#E88095"
-              emissiveIntensity={0.65}
-              roughness={0.35}
+              emissiveIntensity={0.85}
+              roughness={0.32}
             />
           </mesh>
+          <Text position={[0, 0.02, 0.13]} rotation={[-Math.PI / 2, 0, 0]} fontSize={0.028} color="#8E3A4D" anchorX="center">
+            Chạm mở thiệp 💌
+          </Text>
         </group>
       </group>
 
@@ -700,17 +781,15 @@ export function ShopShell() {
         />
       </mesh>
 
-      {/* Floor 1 Back Wall Arch & Brand Sign */}
-      <group position={[0, 0, -L / 2 + T / 2 + 0.015]}>
-        <mesh position={[0, 0.98, 0]} receiveShadow>
-          <boxGeometry args={[2.3, 1.96, 0.032]} />
+      {/* Seamless Extruded Check-in Arch Niche & Brand Sign (Zero Split Seam) */}
+      <group position={[0, 0, -L / 2 + T / 2 + 0.01]}>
+        <mesh geometry={SEAMLESS_ARCH_RIM_GEOM} position={[0, 0, 0]}>
+          <meshStandardMaterial color="#C89F68" metalness={0.68} roughness={0.3} />
+        </mesh>
+        <mesh geometry={SEAMLESS_ARCH_GEOM} position={[0, 0, 0.006]} receiveShadow>
           <meshStandardMaterial color={theme.accentWallColor} roughnessMap={plasterRough} roughness={0.82} />
         </mesh>
-        <mesh position={[0, 1.96, 0]} rotation={[Math.PI / 2, 0, 0]} receiveShadow>
-          <cylinderGeometry args={[1.15, 1.15, 0.032, 28, 1, false, 0, Math.PI]} />
-          <meshStandardMaterial color={theme.accentWallColor} roughnessMap={plasterRough} roughness={0.82} />
-        </mesh>
-        <RoundedBox args={[1.82, 0.5, 0.015]} radius={0.06} position={[0, 2.38, 0.02]}>
+        <RoundedBox args={[1.82, 0.5, 0.015]} radius={0.06} position={[0, 2.38, 0.05]}>
           <meshStandardMaterial
             color="#FFF2D6"
             emissive="#FFC978"
@@ -722,15 +801,15 @@ export function ShopShell() {
           args={[1.74, 0.44, 0.045]}
           radius={0.04}
           smoothness={3}
-          position={[0, 2.38, 0.042]}
+          position={[0, 2.38, 0.072]}
           castShadow
         >
           <meshPhysicalMaterial map={woodPrimaryTex.map} roughness={0.52} clearcoat={0.2} />
         </RoundedBox>
-        <Text position={[0, 2.4, 0.072]} fontSize={0.18} color="#FFFDF8" anchorX="center" anchorY="middle" letterSpacing={0.07}>
+        <Text position={[0, 2.4, 0.102]} fontSize={0.18} color="#FFFDF8" anchorX="center" anchorY="middle" letterSpacing={0.07}>
           BLOOM &amp; BREW
         </Text>
-        <Text position={[0, 2.02, 0.032]} fontSize={0.085} color="#6A4E40" anchorX="center" anchorY="middle">
+        <Text position={[0, 2.02, 0.062]} fontSize={0.085} color="#6A4E40" anchorX="center" anchorY="middle">
           Hoa Tươi Đà Lạt &amp; Cà Phê Thủ Công
         </Text>
       </group>

@@ -198,20 +198,78 @@ export function ShopInteriorDecor() {
         </group>
       )}
 
-      {/* Under-stair Florist Crates tucked neatly under tall rear end of staircase */}
-      <group position={[stairs.maxX - 0.42, 0, stairs.endZ + 0.42]}>
-        <RoundedBox args={[0.54, 0.34, 0.42]} radius={0.015} position={[0, 0.17, 0]}>
-          <meshStandardMaterial map={woodSecondary.map} roughness={0.78} />
-        </RoundedBox>
-        <RoundedBox args={[0.42, 0.28, 0.36]} radius={0.015} position={[0.04, 0.48, -0.02]} rotation={[0, 0.18, 0]}>
-          <meshStandardMaterial map={woodPrimary.map} roughness={0.74} />
-        </RoundedBox>
+      {/* Cozy Multi-Zone Under-Stair Florist & Reading Nook bounded strictly under stair slope */}
+      <group position={[(stairs.minX + stairs.maxX) / 2, 0, 0]}>
+        {/* Tall Rear Zone (high headroom ~2.4m): Bookcase + Radio + Warm Lamp */}
+        <GlbFurnitureModel
+          url={FREE_GLB_MODELS.decorBookcase}
+          position={[0.04, 0, stairs.endZ + 0.45]}
+          rotation={[0, -Math.PI / 2, 0]}
+          targetHeight={1.55}
+          castShadow={false}
+        />
+        <GlbFurnitureModel
+          url={FREE_GLB_MODELS.decorRadio}
+          position={[-0.08, 0.84, stairs.endZ + 0.36]}
+          rotation={[0, -Math.PI / 2, 0]}
+          targetHeight={0.22}
+          castShadow={false}
+        />
+        <GlbFurnitureModel
+          url={FREE_GLB_MODELS.decorLamp2}
+          position={[-0.06, 1.55, stairs.endZ + 0.54]}
+          targetHeight={0.44}
+          emissiveTint="#FFD086"
+          emissiveIntensity={lighting.lampsOn ? 1.25 : 0.12}
+          castShadow={false}
+        />
+
+        {/* Mid Reading Zone (headroom ~1.75m): Woven Rug + Cushioned Chair + Side Stool + Open Book + Candle */}
+        <mesh position={[-0.06, 0.008, stairs.endZ + 1.48]} receiveShadow>
+          <cylinderGeometry args={[0.56, 0.56, 0.014, 24]} />
+          <meshStandardMaterial color="#EFE3D5" roughness={0.92} />
+        </mesh>
+        <GlbFurnitureModel
+          url={FREE_GLB_MODELS.decorChair}
+          position={[0.02, 0.015, stairs.endZ + 1.25]}
+          rotation={[0, -0.55, 0]}
+          targetHeight={0.8}
+          castShadow={false}
+        />
+        <GlbFurnitureModel
+          url={FREE_GLB_MODELS.decorStool}
+          position={[-0.14, 0.015, stairs.endZ + 1.84]}
+          targetHeight={0.42}
+          castShadow={false}
+        />
+        <GlbFurnitureModel
+          url={FREE_GLB_MODELS.decorBookOpen}
+          position={[-0.14, 0.435, stairs.endZ + 1.84]}
+          rotation={[0, 0.4, 0]}
+          targetHeight={0.08}
+          castShadow={false}
+        />
         <GlbFurnitureModel
           url={FREE_GLB_MODELS.hurricaneCandle}
-          position={[-0.08, 0.62, 0.02]}
+          position={[0.16, 0.015, stairs.endZ + 1.78]}
           targetHeight={0.22}
           emissiveTint="#FFC36B"
-          emissiveIntensity={lighting.lampsOn ? 1.0 : 0.1}
+          emissiveIntensity={lighting.lampsOn ? 1.15 : 0.12}
+          castShadow={false}
+        />
+
+        {/* Front Low Zone (headroom ~1.10m): Florist Crate + Botanical Plant */}
+        <GlbFurnitureModel
+          url={FREE_GLB_MODELS.decorCrate}
+          position={[0.04, 0, stairs.endZ + 2.38]}
+          rotation={[0, 0.2, 0]}
+          targetHeight={0.38}
+          castShadow={false}
+        />
+        <GlbFurnitureModel
+          url={FREE_GLB_MODELS.decorPlant}
+          position={[-0.12, 0, stairs.endZ + 2.68]}
+          targetHeight={0.68}
           castShadow={false}
         />
       </group>

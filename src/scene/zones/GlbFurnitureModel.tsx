@@ -18,6 +18,14 @@ export const FREE_GLB_MODELS = {
   cafeDonut: '/models/cafe/cafe-donut.glb',
   cafeDonutPink: '/models/cafe/cafe-donut-pink.glb',
   cafeVase: '/models/cafe/cafe-vase.glb',
+  decorBookcase: '/models/decor/decor-bookcase.glb',
+  decorChair: '/models/decor/decor-chair.glb',
+  decorPlant: '/models/decor/decor-plant.glb',
+  decorLamp2: '/models/decor/decor-lamp2.glb',
+  decorRadio: '/models/decor/decor-radio.glb',
+  decorBookOpen: '/models/decor/decor-book-open.glb',
+  decorCrate: '/models/decor/decor-crate.glb',
+  decorStool: '/models/decor/decor-stool.glb',
 } as const;
 
 interface GlbModelProps {
