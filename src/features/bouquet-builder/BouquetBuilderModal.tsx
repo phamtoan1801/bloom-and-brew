@@ -25,6 +25,7 @@ import * as THREE from 'three';
 import { formatVnd, localShopRepository } from '../../data/repository';
 import { computeBouquetStemLayout } from '../../engine/bouquetLayout';
 import { buildBouquetShareUrl } from '../../engine/bouquetShare';
+import { detectBrowserCapability } from '../../engine/deviceTier';
 import {
   createBouquetWrapGeometry,
   createLeafGeometry,
@@ -37,7 +38,6 @@ import { audioManager } from '../../services/audioManager';
 import { useBouquetStore, WRAP_OPTIONS } from '../../stores/useBouquetStore';
 import { useInteractionStore } from '../../stores/useInteractionStore';
 import { useQuestStore } from '../../stores/useQuestStore';
-import { useSceneStore } from '../../stores/useSceneStore';
 
 const OUTER_WRAP_GEOM = createBouquetWrapGeometry(0.365, 0.62, 10, 56, 16, true);
 const INNER_WRAP_GEOM = createBouquetWrapGeometry(0.305, 0.635, 10, 56, 14, false);
@@ -265,7 +265,7 @@ export function BouquetBuilderModal() {
   const closePanels = useInteractionStore((s) => s.closePanels);
   const showToast = useInteractionStore((s) => s.showToast);
 
-  const renderMode = useSceneStore((s) => s.renderMode);
+  const canRender3D = useMemo(() => !detectBrowserCapability().shouldFallback2d, []);
   const stems = useBouquetStore((s) => s.stems);
   const wrapId = useBouquetStore((s) => s.wrapId);
   const cardNote = useBouquetStore((s) => s.cardNote);
@@ -441,7 +441,7 @@ export function BouquetBuilderModal() {
             </button>
           </div>
 
-          {renderMode === '3d' ? (
+          {canRender3D ? (
             <Canvas
               shadows
               dpr={[1, 1.75]}
@@ -770,3 +770,5 @@ export function BouquetBuilderModal() {
     </div>
   );
 }
+
+export default BouquetBuilderModal;

@@ -1,0 +1,17 @@
+{
+  "name": "Bloom & Brew — Tiệm Hoa Tươi & Cafe Hai Tầng",
+  "short_name": "Bloom & Brew",
+  "description": "Khám phá tiệm hoa tươi Đà Lạt & cafe hai tầng của Đặng Việt Nhơn qua ảnh 2D & không gian 3D tương tác.",
+  "start_url": ".",
+  "display": "standalone",
+  "background_color": "#FDF8F3",
+  "theme_color": "#FDF8F3",
+  "icons": [
+    {
+      "src": "images/brand/logo-main.jpg",
+      "sizes": "512x512",
+      "type": "image/jpeg",
+      "purpose": "any maskable"
+    }
+  ]
+}

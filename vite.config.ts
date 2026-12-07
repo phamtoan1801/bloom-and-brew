@@ -10,6 +10,7 @@ function rewritePublicPaths(targetBase: string): Plugin {
     transformIndexHtml(html) {
       if (normalized === '/') return html;
       return html
+        .replaceAll('href="/manifest.json"', `href="${normalized}manifest.json"`)
         .replaceAll('href="/images/', `href="${normalized}images/`)
         .replaceAll('content="/images/', `content="${normalized}images/`)
         .replaceAll('src="/images/', `src="${normalized}images/`);
@@ -35,6 +36,18 @@ export default defineConfig({
   build: {
     target: 'es2022',
     chunkSizeWarningLimit: 750,
+    modulePreload: {
+      resolveDependencies: (_filename, deps) =>
+        deps.filter(
+          (d) =>
+            !d.includes('three') &&
+            !d.includes('drei') &&
+            !d.includes('r3f') &&
+            !d.includes('Scene3DCanvas') &&
+            !d.includes('BouquetBuilderModal') &&
+            !d.includes('FlowerMesh'),
+        ),
+    },
     rollupOptions: {
       output: {
         manualChunks(id) {

@@ -13,6 +13,11 @@ export const FREE_GLB_MODELS = {
   artisanLamp: '/models/artisan-lamp.glb',
   decorLamp: '/models/decor/decor-lamp.glb',
   decorCupcake: '/models/decor/decor-cupcake.glb',
+  cafeCake: '/models/cafe/cafe-cake.glb',
+  cafeCupcake: '/models/cafe/cafe-cupcake.glb',
+  cafeDonut: '/models/cafe/cafe-donut.glb',
+  cafeDonutPink: '/models/cafe/cafe-donut-pink.glb',
+  cafeVase: '/models/cafe/cafe-vase.glb',
 } as const;
 
 interface GlbModelProps {

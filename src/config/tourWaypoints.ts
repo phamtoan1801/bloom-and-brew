@@ -58,8 +58,8 @@ export function getWaypointsForLayout(layout?: LayoutPreset | null): TourWaypoin
       subtitleVi: 'Order đồ uống ngay sảnh tầng dưới',
       descriptionVi:
         'Quầy đá Terrazzo với máy pha espresso 2 họng và tủ kính bánh croissant bơ Pháp. Gọi Rose Latte rồi mang lên lầu 2 thưởng thức nhé!',
-      position: [0.15, 1.62, halfL * 0.38],
-      lookAt: [halfW - 0.85, 1.22, halfL * 0.32],
+      position: [0.05, 1.56, halfL * 0.36],
+      lookAt: [halfW - 0.85, 1.32, halfL * 0.30],
       zone: 'cafe',
     },
     {

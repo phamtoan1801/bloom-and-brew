@@ -18,3 +18,8 @@ All `.glb` models in this folder are open-source 3D PBR assets sourced from **Kh
 | `city/*.glb` | [Kenney Starter-Kit-City-Builder (CC0)](https://github.com/KenneyNL/Starter-Kit-City-Builder) | Background city buildings, trees, and fountain (with `city/Textures/colormap.png`) |
 | `decor/decor-lamp.glb` | [Quaternius Furniture Pack (CC0)](https://quaternius.com/) | Cozy table lamp accent |
 | `decor/decor-cupcake.glb` | [Quaternius Food Pack (CC0)](https://quaternius.com/) | Cafe pastry table accent |
+| `cafe/cafe-cake.glb` | [Quaternius Food Pack (CC0)](https://quaternius.com/) | Coffee bar glass showcase whole cake |
+| `cafe/cafe-cupcake.glb` | [Quaternius Food Pack (CC0)](https://quaternius.com/) | Coffee bar glass showcase cupcake |
+| `cafe/cafe-donut.glb` | [Quaternius Food Pack (CC0)](https://quaternius.com/) | Coffee bar glass showcase glazed donut |
+| `cafe/cafe-donut-pink.glb` | [Quaternius Food Pack (CC0)](https://quaternius.com/) | Coffee bar glass showcase strawberry donut |
+| `cafe/cafe-vase.glb` | [Quaternius Furniture Pack (CC0)](https://quaternius.com/) | Coffee bar center ordering bay bud vase |

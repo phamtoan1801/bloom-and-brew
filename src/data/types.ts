@@ -100,7 +100,15 @@ export interface LayoutPreset {
   items: LayoutFurniturePlacement[];
 }
 
-export type ActivePanelType = 'none' | 'inspector' | 'style' | 'bouquet' | 'brand' | 'settings' | 'cart';
+export type ActivePanelType =
+  | 'none'
+  | 'inspector'
+  | 'style'
+  | 'bouquet'
+  | 'brand'
+  | 'settings'
+  | 'cart'
+  | 'love-letter';
 
 export type SpatialZone = 'street' | 'floor1' | 'stairs' | 'floor2' | 'balcony';
 

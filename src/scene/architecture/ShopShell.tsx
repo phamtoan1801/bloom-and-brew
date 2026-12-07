@@ -13,9 +13,12 @@ import {
   getWoodTextureSet,
 } from '../../engine/proceduralTextures';
 import { FLOOR2_ELEVATION, getStaircaseSpec } from '../../engine/spatialNavigation';
+import { audioManager } from '../../services/audioManager';
+import { useInteractionStore } from '../../stores/useInteractionStore';
 import { useLayoutStore } from '../../stores/useLayoutStore';
 import { useNavigationStore } from '../../stores/useNavigationStore';
 import { useSceneStore } from '../../stores/useSceneStore';
+import { useVfxStore } from '../../stores/useVfxStore';
 
 const HANGING_POT_GEOM = createLatheVaseGeometry(0.115, 0.135, 0.17, 18);
 const HANGING_LEAF_GEOM = createLeafGeometry(0.088, 0.046, 5, 7);
@@ -562,6 +565,31 @@ function RealPhotoDecorLayer({
         <Text position={[0, 1.445, -0.165]} fontSize={0.032} color="#F3D9D4" anchorX="center" anchorY="middle">
           Gửi tặng từ Lưu Phạm Toàn
         </Text>
+        {/* Interactive Secret Wax-Sealed Love Letter Envelope */}
+        <group
+          name="secret-love-letter"
+          position={[0, 0.77, 0.04]}
+          rotation={[0, 0.14, 0]}
+          onClick={(e) => {
+            e.stopPropagation();
+            audioManager.playCelebrationChime();
+            useVfxStore.getState().triggerBurst([0, 1.0, -L / 2 + 0.4], '#F29DAA');
+            useInteractionStore.getState().openPanel('love-letter');
+          }}
+        >
+          <RoundedBox args={[0.24, 0.022, 0.16]} radius={0.005} castShadow>
+            <meshStandardMaterial color="#FFF6EC" roughness={0.7} />
+          </RoundedBox>
+          <mesh position={[0, 0.015, 0.01]}>
+            <cylinderGeometry args={[0.026, 0.026, 0.01, 14]} />
+            <meshStandardMaterial
+              color="#B84E64"
+              emissive="#E88095"
+              emissiveIntensity={0.65}
+              roughness={0.35}
+            />
+          </mesh>
+        </group>
       </group>
 
       {allFrames.map((art, idx) => (

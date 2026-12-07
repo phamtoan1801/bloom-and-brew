@@ -811,6 +811,45 @@ class BloomAudioManager {
       osc.stop(now + idx * 0.085 + 0.85);
     });
   }
+
+  public playCatMeow(): void {
+    if (!this.isPlaying || !this.canTrigger('catMeow', 600)) return;
+    const ctx = this.ensureContext();
+    if (!ctx || !this.sfxGain) return;
+    const now = ctx.currentTime;
+
+    const osc = ctx.createOscillator();
+    const harmonic = ctx.createOscillator();
+    const filter = ctx.createBiquadFilter();
+    const gain = ctx.createGain();
+
+    osc.type = 'triangle';
+    osc.frequency.setValueAtTime(540, now);
+    osc.frequency.exponentialRampToValueAtTime(760, now + 0.14);
+    osc.frequency.exponentialRampToValueAtTime(430, now + 0.42);
+
+    harmonic.type = 'sine';
+    harmonic.frequency.setValueAtTime(1080, now);
+    harmonic.frequency.exponentialRampToValueAtTime(1480, now + 0.14);
+    harmonic.frequency.exponentialRampToValueAtTime(860, now + 0.42);
+
+    filter.type = 'bandpass';
+    filter.frequency.setValueAtTime(1150, now);
+    filter.Q.value = 1.8;
+
+    gain.gain.setValueAtTime(0.001, now);
+    gain.gain.linearRampToValueAtTime(0.22, now + 0.06);
+    gain.gain.exponentialRampToValueAtTime(0.001, now + 0.44);
+
+    osc.connect(filter);
+    harmonic.connect(filter);
+    filter.connect(gain).connect(this.sfxGain);
+
+    osc.start(now);
+    harmonic.start(now);
+    osc.stop(now + 0.46);
+    harmonic.stop(now + 0.46);
+  }
 }
 
 export const audioManager = new BloomAudioManager();

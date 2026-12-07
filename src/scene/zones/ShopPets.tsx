@@ -73,16 +73,17 @@ function InteractiveCat({
       purrPhaseRef.current = Math.max(0, purrPhaseRef.current - delta * 2.2);
     }
     const t = state.clock.elapsedTime;
-    const bounce = Math.sin(purrPhaseRef.current * Math.PI * 3) * 0.025 * purrPhaseRef.current;
+    const bounce = Math.sin(purrPhaseRef.current * Math.PI * 3) * 0.032 * purrPhaseRef.current;
     groupRef.current.position.y = position[1] + yOffset + bounce;
-    const breathe = 1 + Math.sin(t * 2.4 + position[0]) * 0.018;
+    groupRef.current.rotation.y = rotationY + Math.sin(t * 1.1 + position[2]) * 0.14 + purrPhaseRef.current * 0.25;
+    const breathe = 1 + Math.sin(t * 2.4 + position[0]) * 0.022;
     groupRef.current.scale.set(scale, scale * breathe, scale);
   });
 
   const handlePet = (e: ThreeEvent<MouseEvent>) => {
     e.stopPropagation();
     purrPhaseRef.current = 1;
-    audioManager.playClickPop();
+    audioManager.playCatMeow();
     showToast(toastMessage);
   };
 

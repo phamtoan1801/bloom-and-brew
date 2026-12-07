@@ -59,11 +59,23 @@ export function QuestCompletionModal() {
             type="button"
             onClick={() => {
               setOpen(false);
+              openPanel('love-letter');
+            }}
+            className="flex w-full items-center justify-center gap-2 rounded-2xl bg-[#B84E64] px-4 py-3 text-sm font-semibold text-white shadow-md transition hover:bg-[#9F3D52]"
+          >
+            <Heart className="h-4 w-4 fill-white" />
+            Mở Thiệp Bí Mật Dành Tặng Nhơn
+          </button>
+
+          <button
+            type="button"
+            onClick={() => {
+              setOpen(false);
               openPanel('bouquet');
             }}
-            className="flex w-full items-center justify-center gap-2 rounded-2xl bg-[#C95F73] px-4 py-3 text-sm font-semibold text-white shadow-md transition hover:bg-[#B44D61]"
+            className="flex w-full items-center justify-center gap-2 rounded-2xl border border-[#E2D2C3] bg-white px-4 py-2.5 text-sm font-semibold text-[#4A3228] transition hover:bg-[#FAF1E6]"
           >
-            <Flower2 className="h-4 w-4" />
+            <Flower2 className="h-4 w-4 text-[#B84E64]" />
             Mở Studio Gói Hoa Lại
           </button>
 

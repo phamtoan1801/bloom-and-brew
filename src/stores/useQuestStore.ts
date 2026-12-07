@@ -1,4 +1,5 @@
 import { create } from 'zustand';
+import { createJSONStorage, persist } from 'zustand/middleware';
 
 export type QuestStepId =
   | 'enter_shop'
@@ -58,19 +59,36 @@ const initialCompleted = (): Record<QuestStepId, boolean> => ({
   craft_bouquet: false,
 });
 
-export const useQuestStore = create<QuestState>((set, get) => ({
-  completed: initialCompleted(),
-  lastCompletedStep: null,
-  completeStep: (id) => {
-    const prev = get().completed[id];
-    if (prev) return false;
-    set((s) => ({
-      completed: { ...s.completed, [id]: true },
-      lastCompletedStep: id,
-    }));
-    return true;
-  },
-  resetQuest: () => set({ completed: initialCompleted(), lastCompletedStep: null }),
-  completedCount: () => Object.values(get().completed).filter(Boolean).length,
-  isAllCompleted: () => Object.values(get().completed).every(Boolean),
-}));
+export const useQuestStore = create<QuestState>()(
+  persist(
+    (set, get) => ({
+      completed: initialCompleted(),
+      lastCompletedStep: null,
+      completeStep: (id) => {
+        const prev = get().completed[id];
+        if (prev) return false;
+        set((s) => ({
+          completed: { ...s.completed, [id]: true },
+          lastCompletedStep: id,
+        }));
+        return true;
+      },
+      resetQuest: () => set({ completed: initialCompleted(), lastCompletedStep: null }),
+      completedCount: () => Object.values(get().completed).filter(Boolean).length,
+      isAllCompleted: () => Object.values(get().completed).every(Boolean),
+    }),
+    {
+      name: 'bloom-brew-quest-v1',
+      storage: createJSONStorage(() =>
+        typeof window !== 'undefined' ? window.localStorage : ({
+          getItem: () => null,
+          setItem: () => {},
+          removeItem: () => {},
+        } as unknown as Storage),
+      ),
+      partialize: (state) => ({
+        completed: state.completed,
+      }),
+    },
+  ),
+);
